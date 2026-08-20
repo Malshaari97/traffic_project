@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-04-21 06:15:26.844247 by Eclipse SUMO osmWebWizard.py v1_26_0+0000-fa7df22d7f1
+<configuration>
+    <net-file value="C:\Users\hp\Documents\SPRING2026\EE491\traffic_project_refactored\traffic_project_refactored\2026-04-21-06-15-17\osm.net.xml.gz"/>
+    <output-trip-file value="C:\Users\hp\Documents\SPRING2026\EE491\traffic_project_refactored\traffic_project_refactored\2026-04-21-06-15-17\osm.passenger.trips.xml"/>
+    <route-file value="C:\Users\hp\Documents\SPRING2026\EE491\traffic_project_refactored\traffic_project_refactored\2026-04-21-06-15-17\osm.passenger.rou.xml"/>
+    <prefix value="veh"/>
+    <trip-attributes value="departLane=&quot;best&quot;"/>
+    <fringe-start-attributes value="departSpeed=&quot;max&quot;"/>
+    <vehicle-class value="passenger"/>
+    <lanes value="True"/>
+    <fringe-factor value="5"/>
+    <allow-fringe.min-length value="1000.0"/>
+    <edge-permission value="passenger"/>
+    <via-edge-types value="highway.motorway,highway.motorway_link,highway.trunk_link,highway.primary_link,highway.secondary_link,highway.tertiary_link"/>
+    <min-distance value="300.0"/>
+    <min-distance.fringe value="10.0"/>
+    <remove-loops value="True"/>
+    <insertion-density value="12.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="veh_passenger" vClass="passenger"/>
+    <route id="route_0" edges="569584474#4"/>
+    <route id="route_1" edges="37574684#1"/>
+    <trip id="veh0" depart="0.00" from="1274819323" to="-101320996#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh1" depart="17.44" from="37574684#0" to="1272964533" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh2" depart="34.87" from="-101321151#1" to="-1274819323" departLane="best" type="veh_passenger"/>
+    <trip id="veh3" depart="52.31" from="569584474#0" to="-101320996#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh4" depart="69.75" from="569584474#0" to="36933663#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh5" depart="87.18" from="569584474#1" to="127094575#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh6" depart="104.62" from="-58844279" to="127094553#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh7" depart="122.05" from="569584474#0" to="127094575#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh8" depart="139.49" from="36933663#0" to="-101321140#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh9" depart="156.93" from="-127094578#0" to="-58844268#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh10" depart="174.36" from="-127094527#2" to="-36933663#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh11" depart="191.80" from="-127095894#2" to="58844279" departLane="best" type="veh_passenger"/>
+    <trip id="veh12" depart="209.24" from="-58844268#0" to="-36933663#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh13" depart="226.67" from="-127094575#2" to="58844292#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh14" depart="244.11" from="58844292#0" to="127094525#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh15" depart="261.55" from="127094566#0" to="-36933663#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh16" depart="278.98" from="-127094525#1" to="-101321140#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh17" depart="296.42" from="-127094532" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh18" depart="313.85" from="101321140#1" to="-127095894#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh19" depart="331.29" from="-290014481" to="127094578#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh20" depart="348.73" from="127095894#0" to="-127094575#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh21" depart="366.16" from="37574684#0" to="127094536" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh22" depart="383.60" from="37574684#0" to="127094536" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh23" depart="401.04" from="-101321151#0" to="58844279" departLane="best" type="veh_passenger"/>
+    <trip id="veh24" depart="418.47" from="569584474#4" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh25" depart="435.91" from="-127094525#1" to="127094527#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh26" depart="453.35" from="-127094525#1" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh27" depart="470.78" from="37574684#0" to="-127094566#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh28" depart="488.22" from="127094527#1" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh29" depart="505.65" from="-127094575#1" to="-58844292#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh30" depart="523.09" from="-127094575#2" to="-127094566#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh31" depart="540.53" from="569584474#0" to="-127095894#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh32" depart="557.96" from="-127094571" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh33" depart="575.40" from="-127094578#2" to="58844279" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh34" depart="592.84" from="101320996#0" to="569584474#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh35" depart="610.27" from="127094553#0" to="-101321140#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh36" depart="627.71" from="667707986" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh37" depart="645.15" from="569584474#1" to="-127095894#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh38" depart="662.58" from="127094527#1" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh39" depart="680.02" from="-101321160#3" to="127094571" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh40" depart="697.45" from="101321140#1" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh41" depart="714.89" from="-127094525#1" to="-127095894#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh42" depart="732.33" from="-127094578#1" to="-127094566#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh43" depart="749.76" from="101321160#0" to="58844279" departLane="best" type="veh_passenger"/>
+    <trip id="veh44" depart="767.20" from="-58844268#0" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh45" depart="784.64" from="-127095894#2" to="58844279" departLane="best" type="veh_passenger"/>
+    <trip id="veh46" depart="802.07" from="-58844279" to="-127094578#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh47" depart="819.51" from="569584474#0" to="36933663#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh48" depart="836.95" from="569584474#0" to="-58844268#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh49" depart="854.38" from="-127094536" to="-127094566#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh50" depart="871.82" from="-1272964533" to="127094575#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh51" depart="889.25" from="127095894#1" to="-36933663#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh52" depart="906.69" from="101321140#0" to="58844269#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh53" depart="924.13" from="127095894#2" to="-36933663#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh54" depart="941.56" from="37574684#0" to="127094553#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh55" depart="959.00" from="-127094525#1" to="58844268#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh56" depart="976.44" from="-127094536" to="-127094566#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh57" depart="993.87" from="-36933663#2" to="58844269#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh58" depart="1011.31" from="569584474#0" to="569584474#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh59" depart="1028.74" from="37574684#0" to="58844268#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh60" depart="1046.18" from="-127094553#0" to="58844279" departLane="best" type="veh_passenger"/>
+    <trip id="veh61" depart="1063.62" from="569584474#0" to="58844268#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh62" depart="1081.05" from="-101321151#1" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh63" depart="1098.49" from="569584474#0" to="569584474#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh64" depart="1115.93" from="569584474#0" to="-36933663#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh65" depart="1133.36" from="569584474#4" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh66" depart="1150.80" from="-58844269#0" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh67" depart="1168.24" from="1274819323" to="101321050" departLane="best" type="veh_passenger"/>
+    <trip id="veh68" depart="1185.67" from="58844292#1" to="-127094553#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh69" depart="1203.11" from="58844292#6" to="-36933663#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh70" depart="1220.54" from="-127094532" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh71" depart="1237.98" from="36933663#2" to="-58844292#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh72" depart="1255.42" from="127095894#0" to="127094532" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh73" depart="1272.85" from="37574684#0" to="1272964533" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh74" depart="1290.29" from="-58844279" to="-101321151#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh75" depart="1307.73" from="-58844268#0" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh76" depart="1325.16" from="36933663#0" to="-58844268#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh77" depart="1342.60" from="-127094532" to="101321151#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh78" depart="1360.04" from="101321050" to="58844269#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh79" depart="1377.47" from="569584474#0" to="-127095894#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh80" depart="1394.91" from="127095894#1" to="-58844292#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh81" depart="1412.34" from="569584474#1" to="-101321151#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh82" depart="1429.78" from="37574684#0" to="569584474#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh83" depart="1447.22" from="-127094532" to="101321160#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh84" depart="1464.65" from="101321151#1" to="-101321140#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh85" depart="1482.09" from="-127094578#2" to="569584474#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh86" depart="1499.53" from="36933663#0" to="127094532" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh87" depart="1516.96" from="569584474#0" to="127094536" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh88" depart="1534.40" from="58844268#0" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh89" depart="1551.84" from="101321050" to="-36933663#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh90" depart="1569.27" from="37574684#0" to="127094532" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh91" depart="1586.71" from="127095894#0" to="-36933663#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh92" depart="1604.14" from="-127094525#1" to="-36933663#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh93" depart="1621.58" from="127094527#1" to="-127094566#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh94" depart="1639.02" from="36933663#0" to="-101321140#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh95" depart="1656.45" from="127094566#1" to="290014481" departLane="best" type="veh_passenger"/>
+    <trip id="veh96" depart="1673.89" from="569584474#2" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh97" depart="1691.33" from="-58844292#1" to="-101320996#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh98" depart="1708.76" from="-58844269#1" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh99" depart="1726.20" from="-58844292#6" to="-127095894#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh100" depart="1743.64" from="127095894#0" to="-101320996#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh101" depart="1761.07" from="-101321151#1" to="127094578#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh102" depart="1778.51" from="-127094575#2" to="-58844292#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh103" depart="1795.94" from="-127094578#2" to="-101321160#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh104" depart="1813.38" from="-101321151#0" to="127094536" departLane="best" type="veh_passenger"/>
+    <trip id="veh105" depart="1830.82" from="58844292#3" to="-1274819323" departLane="best" type="veh_passenger"/>
+    <trip id="veh106" depart="1848.25" from="36933663#0" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh107" depart="1865.69" from="-127094566#1" to="127094575#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh108" depart="1883.13" from="37574684#0" to="-127094553#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh109" depart="1900.56" from="569584474#0" to="58844292#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh110" depart="1918.00" from="36933663#0" to="-101321151#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh111" depart="1935.44" from="-127094527#2" to="569584474#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh112" depart="1952.87" from="569584474#1" to="127094575#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh113" depart="1970.31" from="37574684#0" to="-58844292#4" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh114" depart="1987.74" from="101321140#2" to="-58844292#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh115" depart="2005.18" from="569584474#1" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh116" depart="2022.62" from="-127094527#2" to="58844292#5" departLane="best" type="veh_passenger"/>
+    <trip id="veh117" depart="2040.05" from="127095894#2" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh118" depart="2057.49" from="36933663#0" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh119" depart="2074.93" from="-1272964533" to="569584474#5" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh120" depart="2092.36" from="127094527#0" to="127094525#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh121" depart="2109.80" from="-127095894#2" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh122" depart="2127.24" from="569584474#0" to="-127094525#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh123" depart="2144.67" from="-58844279" to="-101320996#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh124" depart="2162.11" from="569584474#1" to="-127095894#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh125" depart="2179.54" from="-127094525#1" to="37574684#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh126" depart="2196.98" from="101321140#0" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh127" depart="2214.42" from="101321140#0" to="569584474#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh128" depart="2231.85" from="37574684#0" to="-58844292#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh129" depart="2249.29" from="-127094578#2" to="-127094566#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh130" depart="2266.73" from="-127094575#0" to="-127094566#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh131" depart="2284.16" from="127094527#0" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh132" depart="2301.60" from="101321140#0" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh133" depart="2319.04" from="-127094571" to="-101320996#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh134" depart="2336.47" from="127094527#0" to="-36933663#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh135" depart="2353.91" from="36933663#0" to="-127094566#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh136" depart="2371.34" from="-127094571" to="-101321140#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh137" depart="2388.78" from="58844292#1" to="127094525#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh138" depart="2406.22" from="569584474#0" to="101321050" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh139" depart="2423.65" from="-127094525#1" to="127094578#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh140" depart="2441.09" from="-101321160#3" to="-127094575#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh141" depart="2458.53" from="37574684#0" to="127094575#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh142" depart="2475.96" from="101321160#0" to="101321160#3" departLane="best" type="veh_passenger"/>
+    <trip id="veh143" depart="2493.40" from="101320996#0" to="569584474#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh144" depart="2510.84" from="127095894#0" to="127094575#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh145" depart="2528.27" from="37574684#0" to="58844292#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh146" depart="2545.71" from="-127094571" to="-101321151#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh147" depart="2563.14" from="127094575#1" to="-58844268#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh148" depart="2580.58" from="36933663#0" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh149" depart="2598.02" from="569584474#0" to="-101321151#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh150" depart="2615.45" from="37574684#0" to="127094571" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh151" depart="2632.89" from="58844292#2" to="127094532" departLane="best" type="veh_passenger"/>
+    <trip id="veh152" depart="2650.33" from="101321140#0" to="-101321160#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh153" depart="2667.76" from="58844292#3" to="667707986" departLane="best" type="veh_passenger"/>
+    <trip id="veh154" depart="2685.20" from="-101321160#3" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh155" depart="2702.64" from="58844292#0" to="-127095894#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh156" depart="2720.07" from="127094566#1" to="127094578#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh157" depart="2737.51" from="101321140#0" to="-127094525#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh158" depart="2754.94" from="569584474#0" to="127094553#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh159" depart="2772.38" from="37574684#0" to="127094578#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh160" depart="2789.82" from="127094553#0" to="58844279" departLane="best" type="veh_passenger"/>
+    <trip id="veh161" depart="2807.25" from="569584474#0" to="127094527#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh162" depart="2824.69" from="36933663#0" to="127094532" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh163" depart="2842.13" from="-1272964533" to="569584474#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh164" depart="2859.56" from="58844292#0" to="127094532" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh165" depart="2877.00" from="569584474#4" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh166" depart="2894.44" from="101321140#2" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh167" depart="2911.87" from="101321140#0" to="-127094575#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh168" depart="2929.31" from="-127094571" to="36933663#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh169" depart="2946.74" from="37574684#0" to="-101321140#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh170" depart="2964.18" from="37574684#0" to="36933663#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh171" depart="2981.62" from="-101321160#1" to="127094532" departLane="best" type="veh_passenger"/>
+    <trip id="veh172" depart="2999.05" from="-58844269#1" to="290014481" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh173" depart="3016.49" from="569584474#2" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh174" depart="3033.93" from="36933663#0" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh175" depart="3051.36" from="58844292#0" to="667707986" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh176" depart="3068.80" from="37574684#0" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh177" depart="3086.23" from="290014481" to="58844269#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh178" depart="3103.67" from="-101321160#3" to="569584474#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh179" depart="3121.11" from="127094566#0" to="569584474#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh180" depart="3138.54" from="-127094571" to="-101321160#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh181" depart="3155.98" from="-127094578#2" to="-36933663#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh182" depart="3173.42" from="-127094553#0" to="101321160#3" departLane="best" type="veh_passenger"/>
+    <trip id="veh183" depart="3190.85" from="-127094578#2" to="569584474#6" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh184" depart="3208.29" from="-101321160#3" to="127094575#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh185" depart="3225.73" from="101321140#0" to="58844269#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh186" depart="3243.16" from="127095894#0" to="-58844292#5" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh187" depart="3260.60" from="127095894#0" to="58844269#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh188" depart="3278.03" from="-1274819323" to="37574684#2" departLane="best" type="veh_passenger"/>
+    <trip id="veh189" depart="3295.47" from="569584474#0" to="-36933663#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh190" depart="3312.91" from="569584474#0" to="127094525#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh191" depart="3330.34" from="-58844279" to="569584474#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh192" depart="3347.78" from="569584474#0" to="58844269#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh193" depart="3365.22" from="-127094536" to="58844292#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh194" depart="3382.65" from="-127094536" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh195" depart="3400.09" from="58844292#2" to="101321151#1" departLane="best" type="veh_passenger"/>
+    <trip id="veh196" depart="3417.53" from="37574684#0" to="-127094578#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh197" depart="3434.96" from="101321140#0" to="101321140#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh198" depart="3452.40" from="58844292#3" to="-101321050" departLane="best" type="veh_passenger"/>
+    <trip id="veh199" depart="3469.83" from="-58844279" to="101321160#3" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh200" depart="3487.27" from="58844292#3" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh201" depart="3504.71" from="-58844279" to="101320996#1" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh202" depart="3522.14" from="569584474#1" to="101321160#3" departLane="best" type="veh_passenger"/>
+    <trip id="veh203" depart="3539.58" from="-127094525#1" to="37574684#2" departLane="best" type="veh_passenger" departSpeed="max"/>
+    <trip id="veh204" depart="3557.02" from="569584474#3" to="-58844292#0" departLane="best" type="veh_passenger"/>
+    <trip id="veh205" depart="3574.45" from="-101320996#1" to="569584474#6" departLane="best" type="veh_passenger"/>
+    <trip id="veh206" depart="3591.89" from="-127094536" to="-127094566#0" departLane="best" type="veh_passenger" departSpeed="max"/>
+</routes>

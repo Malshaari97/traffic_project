@@ -1,0 +1,27 @@
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+
+# Python Cache & Compiled Files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs & Output Records
+logs/
+*.log
+
+# Large Media Files (GitHub limit is 100MB; traffic.mp4 is >150MB)
+videos/*.mp4
+videos/*.avi
+videos/*.mkv
+videos/*.mov
+*.mp4
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

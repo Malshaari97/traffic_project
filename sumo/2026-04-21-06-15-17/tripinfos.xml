@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-07-01T20:12:51.345314+02:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.net.xml.gz"/>
+        <route-files value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.passenger.trips.xml"/>
+        <additional-files value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.poly.xml.gz,C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\output.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\tripinfos.xml"/>
+        <statistic-output value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\stats.xml"/>
+    </output>
+
+    <time>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <no-warnings value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="8813"/>
+    </traci_server>
+
+    <gui_only>
+        <gui-settings-file value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.view.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<tripinfos xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tripinfo_file.xsd">
+    <tripinfo id="yolo_veh_0" depart="1.20" departLane="569584474#4_0" departPos="5.10" departSpeed="29.45" departDelay="0.00" arrival="2.70" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="29.33" duration="1.50" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_yolo_veh_0" vType="DEFAULT_VEHTYPE" speedFactor="1.06" vaporized=""/>
+    <tripinfo id="yolo_veh_1" depart="2.50" departLane="569584474#4_0" departPos="5.10" departSpeed="26.07" departDelay="0.00" arrival="4.20" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="25.94" duration="1.70" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.01" rerouteNo="0" devices="tripinfo_yolo_veh_1" vType="DEFAULT_VEHTYPE" speedFactor="0.94" vaporized=""/>
+    <tripinfo id="yolo_veh_2" depart="3.50" departLane="569584474#4_0" departPos="5.10" departSpeed="24.82" departDelay="0.00" arrival="5.30" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="26.92" duration="1.80" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.16" rerouteNo="0" devices="tripinfo_yolo_veh_2" vType="DEFAULT_VEHTYPE" speedFactor="1.01" vaporized=""/>
+    <tripinfo id="yolo_veh_3" depart="3.90" departLane="569584474#4_0" departPos="5.10" departSpeed="21.25" departDelay="0.30" arrival="5.90" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="24.34" duration="2.00" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.50" rerouteNo="0" devices="tripinfo_yolo_veh_3" vType="DEFAULT_VEHTYPE" speedFactor="1.08" vaporized=""/>
+    <tripinfo id="yolo_veh_4" depart="4.30" departLane="569584474#4_0" departPos="5.10" departSpeed="17.48" departDelay="0.00" arrival="6.60" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="21.66" duration="2.30" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.73" rerouteNo="0" devices="tripinfo_yolo_veh_4" vType="DEFAULT_VEHTYPE" speedFactor="1.03" vaporized=""/>
+    <tripinfo id="yolo_veh_5" depart="5.50" departLane="569584474#4_0" departPos="5.10" departSpeed="18.60" departDelay="0.00" arrival="7.70" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="22.49" duration="2.20" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.26" rerouteNo="0" devices="tripinfo_yolo_veh_5" vType="DEFAULT_VEHTYPE" speedFactor="0.83" vaporized=""/>
+    <tripinfo id="yolo_veh_7" depart="7.20" departLane="569584474#4_0" departPos="5.10" departSpeed="22.26" departDelay="0.00" arrival="9.10" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="24.58" duration="1.90" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.08" rerouteNo="0" devices="tripinfo_yolo_veh_7" vType="DEFAULT_VEHTYPE" speedFactor="0.89" vaporized=""/>
+    <tripinfo id="yolo_veh_8" depart="8.00" departLane="569584474#4_0" departPos="5.10" departSpeed="21.22" departDelay="0.00" arrival="10.00" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="24.38" duration="2.00" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.26" rerouteNo="0" devices="tripinfo_yolo_veh_8" vType="DEFAULT_VEHTYPE" speedFactor="0.94" vaporized=""/>
+    <tripinfo id="yolo_veh_11" depart="10.00" departLane="569584474#4_0" departPos="5.10" departSpeed="28.51" departDelay="0.00" arrival="11.60" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="28.47" duration="1.60" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_yolo_veh_11" vType="DEFAULT_VEHTYPE" speedFactor="1.03" vaporized=""/>
+    <tripinfo id="yolo_veh_13" depart="12.00" departLane="569584474#4_0" departPos="5.10" departSpeed="31.19" departDelay="0.00" arrival="13.40" arrivalLane="569584474#4_0" arrivalPos="48.52" arrivalSpeed="31.09" duration="1.40" routeLength="43.42" waitingTime="0.00" waitingCount="0" stopTime="0.00" timeLoss="0.00" rerouteNo="0" devices="tripinfo_yolo_veh_13" vType="DEFAULT_VEHTYPE" speedFactor="1.12" vaporized=""/>
+</tripinfos>

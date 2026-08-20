@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-07-01T20:12:51.346346+02:00 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.net.xml.gz"/>
+        <route-files value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.passenger.trips.xml"/>
+        <additional-files value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.poly.xml.gz,C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\output.add.xml"/>
+    </input>
+
+    <output>
+        <tripinfo-output value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\tripinfos.xml"/>
+        <statistic-output value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\stats.xml"/>
+    </output>
+
+    <time>
+        <step-length value="0.1"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <tls.actuated.jam-threshold value="30"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.adaptation-interval value="10"/>
+    </routing>
+
+    <report>
+        <verbose value="true"/>
+        <no-warnings value="true"/>
+        <duration-log.statistics value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="8813"/>
+    </traci_server>
+
+    <gui_only>
+        <gui-settings-file value="C:\Users\hp\Documents\SPRING2026\EE491\opencode\traffic_project\traffic_project\sumo\2026-04-21-06-15-17\osm.view.xml"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="135966.52" clockEnd="135990.94" clockDuration="24.42" traciDuration="19.72" realTimeFactor="0.58" vehicleUpdatesPerSecond="21.54" personUpdatesPerSecond="0.00" begin="0.00" end="14.10" duration="14.10"/>
+    <vehicles loaded="17" inserted="16" running="6" waiting="0"/>
+    <teleports total="0" jam="0" yield="0" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
+    <persons loaded="0" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="10" routeLength="43.42" speed="24.16" duration="1.84" waitingTime="0.00" timeLoss="0.20" departDelay="0.03" departDelayWaiting="-1.00" totalTravelTime="18.40" totalDepartDelay="0.30"/>
+    <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>
