@@ -178,7 +178,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="stat"><div class="lbl">Rate OUT</div><div class="val" id="rate_out">—</div></div>
         <div class="stat"><div class="lbl">Count IN</div><div class="val" id="count_in">—</div></div>
         <div class="stat"><div class="lbl">Count OUT</div><div class="val" id="count_out">—</div></div>
-        <div class="stat"><div class="lbl">Avg Wait</div><div class="val" id="wait">—</div></div>
+        <div class="stat"><div class="lbl">Est. Wait</div><div class="val" id="wait">—</div></div>
         <div class="stat"><div class="lbl">CI</div><div class="val" id="ci">—</div></div>
       </div>
     </div>

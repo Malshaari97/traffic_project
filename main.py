@@ -38,7 +38,7 @@ from tracker       import CentroidTracker, LineCrossingCounter
 from congestion    import CongestionAnalyzer
 from dashboard     import Dashboard
 from esp32_sender  import ESP32Sender
-from sumo_controller import create_sumo_controller
+from sumo_controller import CrossingBatch, create_sumo_controller
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -183,6 +183,7 @@ class TrafficMonitor:
 
         self._fps_counter  = FPSCounter(window=30)
         self._frame_idx    = 0
+        self._batch = CrossingBatch(config.SUMO_SYNC_INTERVAL)
         self._prev_in      = 0
         self._prev_out     = 0
 
@@ -213,6 +214,8 @@ class TrafficMonitor:
         self._running = False
         self._source.stop()
         self._csv_log.stop()
+        if self._sumo.is_connected() and self._batch.flush(self._sumo):
+            self._sumo.step()
         self._sumo.stop()
         if self._sender:
             self._sender.stop()
@@ -268,17 +271,15 @@ class TrafficMonitor:
                 new_out       = new_out,
             )
 
-            # ── logging ────────────────────────────────────────────────────
-            self._csv_log.log(state)
-
-            # ── SUMO sync ──────────────────────────────────────────────────
+            simulation = {}
             if config.SUMO_ENABLED and self._sumo.is_connected():
-                if self._frame_idx % config.SUMO_SYNC_INTERVAL == 0:
-                    if new_in > 0 or new_out > 0:
-                        self._sumo.inject_events(new_in, new_out)
+                if self._batch.update(self._sumo, self._frame_idx, new_in, new_out):
                     self._sumo.adapt_traffic_lights_to_congestion(state.level)
                 self._sumo.step()
-                self._sumo.read_state()
+                if self._sumo.is_connected():
+                    simulation = self._sumo.read_state()
+
+            self._csv_log.log(state, simulation)
 
             # ── ESP32 send ─────────────────────────────────────────────────
             if self._sender:

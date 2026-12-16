@@ -1,7 +1,34 @@
-# Real-Time Traffic Congestion Detection
+# Real-Time Traffic Congestion Detection · Edition 2
+
+[Original edition](https://github.com/Malshaari97/traffic_project/tree/main) · [Compare changes](https://github.com/Malshaari97/traffic_project/compare/main...edition-2)
+
+Edition 2 keeps camera estimates separate from simulated road measurements.
+The monitor batches crossings between sync frames and submits the final partial batch on normal shutdown.
+Both injected routes follow connected roads in the supplied map.
+
+## Try Edition 2
+
+After installing the dependencies below, run these commands from a separate checkout of the edition-2 branch.
+
+```batch
+python -m unittest -v test_edition2
+python main.py --source file --video videos/traffic.mp4 --no-esp32
+python compare_runs.py logs/traffic_v2.csv
+```
+
+The tests need no camera or video. The simulation test runs on a temporary copy of the map and skips if SUMO or TraCI is unavailable.
+Supply your own traffic video for the monitor. Press Q to stop. Add `--no-sumo` for camera-only analysis.
+
+To compare the same clip across editions, pass both CSV paths to `python compare_runs.py`.
+The report splits sessions when elapsed time or a cumulative count decreases.
+Use separate files for short runs where a reset might be invisible.
+Peak and HIGH share refer to logged samples. Averages give equal weight to each available sample.
+A dash means no measurement. Camera occupancy and estimated wait remain heuristics.
+SUMO readings describe simulated vehicles, including background trips. They do not establish real-world accuracy.
+
 ### Using YOLOv8 · SUMO TraCI · ESP32-CAM
 
-A complete, production-ready intelligent traffic monitoring system that detects vehicles in real time, estimates congestion, synchronises with a SUMO simulation, and sends alerts to a physical ESP32 device.
+A traffic monitoring project that detects vehicles in real time, estimates congestion, synchronises with a SUMO simulation, and sends alerts to a physical ESP32 device.
 
 ---
 
@@ -42,7 +69,7 @@ A complete, production-ready intelligent traffic monitoring system that detects 
                     ▼                 ▼                  ▼
              ┌──────────┐    ┌──────────────┐   ┌───────────────┐
              │  SUMO    │    │ ESP32 Sender │   │  CSV Logger   │
-             │  TraCI   │    │ (HTTP/Serial)│   │  traffic_log  │
+             │  TraCI   │    │ (HTTP/Serial)│   │  traffic_v2  │
              └──────────┘    └──────┬───────┘   └───────────────┘
                                     │
                              ┌──────▼──────┐
@@ -82,17 +109,16 @@ traffic_project/
 │   └── traffic.mp4      ← Place your test video here
 │
 ├── logs/
-│   └── traffic_log.csv  ← Auto-generated
+│   └── traffic_v2.csv  ← Auto-generated
 │
 ├── models/
 │   └── yolov8n.pt       ← Auto-downloaded on first run
 │
-├── sumo/
-│   ├── osm.sumocfg      ← SUMO config
-│   ├── osm.net.xml      ← Road network
-│   ├── routes.rou.xml   ← Vehicle routes & flows
-│   ├── additional.add.xml ← Detectors, VSS
-│   └── gui.settings.xml ← SUMO-GUI visual settings
+├── sumo/2026-04-21-06-15-17/
+│   ├── osm.sumocfg
+│   ├── osm.net.xml.gz
+│   ├── osm.passenger.trips.xml
+│   └── osm.view.xml
 │
 ├── esp32_cam/
 │   └── esp32_cam_stream.ino   ← Arduino: ESP32-CAM streamer
@@ -347,12 +373,12 @@ To save output frames (press `S` in the window).
 
 **Test SUMO is installed:**
 ```batch
-sumo-gui -c sumo/osm.sumocfg
+sumo-gui -c sumo/2026-04-21-06-15-17/osm.sumocfg
 ```
 
 **Run SUMO headless with TraCI:**
 ```batch
-sumo -c sumo/osm.sumocfg --remote-port 8813
+sumo -c sumo/2026-04-21-06-15-17/osm.sumocfg --remote-port 8813
 ```
 
 **In a second terminal – TraCI test:**
@@ -429,7 +455,7 @@ All settings are in `config.py`. Key parameters:
 
 ## 12. Data Logging
 
-CSV file: `logs/traffic_log.csv`
+CSV file: `logs/traffic_v2.csv`
 
 | Column | Description |
 |--------|-------------|
@@ -444,7 +470,13 @@ CSV file: `logs/traffic_log.csv`
 | `rate_in_per_min` | IN rate (veh/min) |
 | `rate_out_per_min` | OUT rate (veh/min) |
 | `fps` | Frame rate |
-| `avg_wait_s` | Estimated average wait |
+| `avg_wait_s` | Camera estimate in seconds |
+| `sumo_edge_count` | Vehicles on the configured road segment |
+| `sumo_edge_veh_km` | Segment count divided by segment length in km |
+| `sumo_edge_speed_mps` | Mean simulated speed on the segment in m/s |
+| `sumo_edge_wait_s` | Mean current waiting time of vehicles on the segment in seconds |
+
+Unavailable simulation fields are blank. Empty segments have zero density and blank speed and wait.
 
 Application log: `logs/app.log`
 
@@ -483,7 +515,7 @@ For ESP32-CAM:
 - Restart your terminal / VS Code
 
 ### ❌ `SUMO config not found`
-- Ensure `SUMO_CFG` in `config.py` points to `sumo/osm.sumocfg`
+- Ensure `SUMO_CFG` in `config.py` points to `sumo/2026-04-21-06-15-17/osm.sumocfg`
 - Run from the `traffic_project/` root directory
 
 ### ❌ ESP32 not receiving

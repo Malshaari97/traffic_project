@@ -114,7 +114,7 @@ class Dashboard:
         row("Counted OUT",  str(state.count_out))
         row("Rate IN",      f"{state.rate_in:.1f} /min")
         row("Rate OUT",     f"{state.rate_out:.1f} /min")
-        row("Avg Wait",     f"{state.avg_wait_time:.0f} s")
+        row("Est. Wait",     f"{state.avg_wait_time:.0f} s")
         row("Congestion",   f"{state.congestion_index:.2f}")
 
         # ── density bar ────────────────────────────────────────────────────

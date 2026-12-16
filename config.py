@@ -13,7 +13,7 @@ import os
 BASE_DIR    = os.path.dirname(os.path.abspath(__file__))
 VIDEO_PATH  = os.path.join(BASE_DIR, "videos", "traffic.mp4")
 MODEL_PATH  = os.path.join(BASE_DIR, "models",  "yolov8n.pt")
-LOG_PATH    = os.path.join(BASE_DIR, "logs",    "traffic_log.csv")
+LOG_PATH    = os.path.join(BASE_DIR, "logs",    "traffic_v2.csv")
 SUMO_CFG    = os.path.join(BASE_DIR, "sumo", "2026-04-21-06-15-17", "osm.sumocfg")
 
 # ──────────────────────────────────────────────

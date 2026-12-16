@@ -19,7 +19,6 @@ import time
 import subprocess
 import logging
 import threading
-import random
 from typing import Optional, List, Dict
 
 import config
@@ -175,7 +174,7 @@ class SUMOController:
         try:
             # Inject IN (route_0)
             for _ in range(num_in):
-                self._inject_vehicle("route_0")
+                self._inject_vehicle(self._route_id)
 
             # Inject OUT (route_1)
             for _ in range(num_out):
@@ -203,22 +202,33 @@ class SUMOController:
 
             avg_speed = sum(speeds) / len(speeds) if speeds else 0.0
 
-            # density on the main edge (vehicles / km)
+            # Use the same road segment for the numerator and denominator.
+            edge_count = density = speed = wait = None
             try:
-                edge_len  = traci.lane.getLength(self._edge_id + "_0")
-                density   = count / max(edge_len / 1000.0, 0.001)
-            except Exception:
-                density   = 0.0
+                edge_ids = traci.edge.getLastStepVehicleIDs(self._edge_id)
+                length = traci.lane.getLength(self._edge_id + "_0")
+                edge_count = len(edge_ids)
+                if length > 0:
+                    density = 1000 * edge_count / length
+                if edge_count:
+                    speed = traci.edge.getLastStepMeanSpeed(self._edge_id)
+                    wait = sum(traci.vehicle.getWaitingTime(v) for v in edge_ids) / edge_count
+            except Exception as exc:
+                logger.debug("Edge telemetry unavailable: %s", exc)
 
             self.state.update({
                 "vehicle_ids":   list(ids),
                 "vehicle_count": count,
                 "avg_speed":     avg_speed,
                 "density":       density,
+                "edge_count":    edge_count,
+                "edge_speed_mps": speed,
+                "edge_wait_s":   wait,
                 "step":          self._step,
                 "connected":     True,
             })
         except Exception as exc:
+            self.state.update(density=None, edge_count=None, edge_speed_mps=None, edge_wait_s=None)
             logger.debug("SUMO read_state error: %s", exc)
 
         return self.state
@@ -284,19 +294,8 @@ class SUMOController:
                 departLane= "0",
                 departSpeed="max",
             )
-            
-            # Pick a random edge and set as target to keep driving
-            all_edges = traci.edge.getIDList()
-            normal_edges = [e for e in all_edges if not e.startswith(":")]
-            if normal_edges:
-                random_target = random.choice(normal_edges)
-                traci.vehicle.changeTarget(vid, random_target)
-                logger.debug("Injected vehicle %s heading to %s", vid, random_target)
-            else:
-                logger.debug("Injected vehicle %s", vid)
-
         except Exception as exc:
-            logger.debug("Vehicle inject error: %s", exc)
+            logger.warning("Vehicle inject error: %s", exc)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -326,3 +325,27 @@ def create_sumo_controller() -> "SUMOController | NullSUMOController":
     if config.SUMO_ENABLED and TRACI_AVAILABLE:
         return SUMOController()
     return NullSUMOController()
+
+class CrossingBatch:
+    """Collect frame deltas until the next simulation sync or shutdown."""
+
+    def __init__(self, interval):
+        if interval < 1:
+            raise ValueError("SUMO_SYNC_INTERVAL must be positive")
+        self.interval = interval
+        self.incoming = self.outgoing = 0
+
+    def update(self, controller, frame, incoming, outgoing):
+        self.incoming += incoming
+        self.outgoing += outgoing
+        if frame % self.interval:
+            return False
+        self.flush(controller)
+        return True
+
+    def flush(self, controller):
+        if not (self.incoming or self.outgoing):
+            return False
+        controller.inject_events(self.incoming, self.outgoing)
+        self.incoming = self.outgoing = 0
+        return True

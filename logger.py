@@ -4,7 +4,7 @@ logger.py
 Structured logging system for the traffic monitoring project.
 
 Writes:
-  - timestamped CSV rows  →  logs/traffic_log.csv
+  - timestamped CSV rows  →  logs/traffic_v2.csv
   - human-readable console output via Python logging
   - optional periodic summary to console
 """
@@ -64,6 +64,10 @@ CSV_HEADERS = [
     "rate_out_per_min",
     "fps",
     "avg_wait_s",
+    "sumo_edge_count",
+    "sumo_edge_veh_km",
+    "sumo_edge_speed_mps",
+    "sumo_edge_wait_s",
 ]
 
 
@@ -89,7 +93,7 @@ class TrafficLogger:
         self._path     = Path(path)
         self._interval = interval_seconds
         self._lock     = threading.Lock()
-        self._pending: Optional[CongestionState] = None
+        self._pending = None
         self._stop     = threading.Event()
         self._thread   = None
         self._start_t  = time.time()
@@ -115,10 +119,10 @@ class TrafficLogger:
         self._log.info("TrafficLogger started → %s (interval=%ds)",
                        self._path, int(self._interval))
 
-    def log(self, state: CongestionState):
+    def log(self, state: CongestionState, simulation=None):
         """Queue the latest state for writing (non-blocking)."""
         with self._lock:
-            self._pending = state
+            self._pending = (state, dict(simulation or {}))
 
     def stop(self):
         """Flush and stop the writer."""
@@ -139,13 +143,18 @@ class TrafficLogger:
 
     def _flush_pending(self):
         with self._lock:
-            state = self._pending
+            pending = self._pending
             self._pending = None
 
-        if state is None:
+        if pending is None:
             return
 
+        state, simulation = pending
         row = {
+            "sumo_edge_count": simulation.get("edge_count"),
+            "sumo_edge_veh_km": simulation.get("density"),
+            "sumo_edge_speed_mps": simulation.get("edge_speed_mps"),
+            "sumo_edge_wait_s": simulation.get("edge_wait_s"),
             "timestamp":        time.strftime("%Y-%m-%d %H:%M:%S",
                                                time.localtime(state.timestamp)),
             "elapsed_s":        f"{state.timestamp - self._start_t:.1f}",
