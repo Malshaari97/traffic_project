@@ -387,54 +387,5 @@ class FlaskDashboardServer:
 # ──────────────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    import cv2
-    import random
-
-    if not FLASK_AVAILABLE:
-        print("Install Flask:  pip install flask")
-        exit(1)
-
-    logging.basicConfig(level=logging.INFO)
-
-    print("Starting Flask dashboard demo (synthetic data) …")
-    print("Open http://localhost:5000 in your browser.\n")
-
-    state_obj = AppState()
-    server    = FlaskDashboardServer(state_obj, host="0.0.0.0", port=5000)
-    server.start()
-
-    # Simulate data updates
-    class FakeState:
-        pass
-
-    t = 0.0
-    while True:
-        t += 0.1
-        count = int(10 + 20 * abs(np.sin(t * 0.3)) + random.uniform(-2, 2))
-
-        s = FakeState()
-        s.level            = "LOW" if count < 10 else ("MEDIUM" if count < 25 else "HIGH")
-        s.vehicle_count    = count
-        s.density          = count / 50.0
-        s.congestion_index = count * 0.8
-        s.count_in         = int(t * 2)
-        s.count_out        = int(t * 1.5)
-        s.rate_in          = 12.0 + random.uniform(-2, 2)
-        s.rate_out         = 9.0  + random.uniform(-1, 1)
-        s.fps              = 25.0 + random.uniform(-1, 1)
-        s.avg_wait_time    = s.density * 120
-        s.timestamp        = time.time()
-
-        state_obj.push_state(s)
-
-        # synthetic frame
-        frame = np.zeros((480, 640, 3), dtype=np.uint8)
-        color = (0,200,0) if s.level == "LOW" else ((0,200,255) if s.level == "MEDIUM" else (0,0,255))
-        cv2.putText(frame, f"DEMO – {s.level}", (120, 220),
-                    cv2.FONT_HERSHEY_SIMPLEX, 1.5, color, 3)
-        cv2.putText(frame, f"Vehicles: {count}", (200, 280),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.9, (255,255,255), 2)
-        _, jpeg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 80])
-        state_obj.push_frame(jpeg.tobytes())
-
-        time.sleep(0.1)
+    from control_panel import launch
+    launch()

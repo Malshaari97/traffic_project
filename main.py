@@ -6,7 +6,7 @@ Real-Time Traffic Congestion Detection System
 Entry point.  Orchestrates:
   - Video capture (file / webcam / ESP32-CAM)
   - YOLOv8 vehicle detection
-  - Centroid tracking + line-crossing counting
+  - ByteTrack or centroid tracking + line-crossing counting
   - Congestion analysis
   - OpenCV dashboard overlay
   - SUMO TraCI synchronization  (optional)
@@ -45,7 +45,7 @@ from sumo_controller import CrossingBatch, create_sumo_controller
 # Argument parsing
 # ──────────────────────────────────────────────────────────────────────────────
 
-def parse_args():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(
         description="Real-Time Traffic Congestion Detection – YOLO + SUMO + ESP32"
     )
@@ -107,7 +107,8 @@ def parse_args():
         default=None,
         help="ESP32-CAM stream URL (overrides config)",
     )
-    return parser.parse_args()
+    parser.add_argument("--tracker", choices=["bytetrack", "centroid"], default="bytetrack")
+    return parser.parse_args(argv)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -141,27 +142,32 @@ def build_source(args) -> FrameSource:
 class TrafficMonitor:
     """Ties all subsystems together and runs the main processing loop."""
 
-    def __init__(self, args):
+    def __init__(self, args, panel=None):
+        self.panel = panel
+        self.closed = False
         self._args        = args
         self._running     = False
         self._log         = logging.getLogger(self.__class__.__name__)
 
-        # override config from CLI
-        if args.conf   is not None: config.YOLO_CONFIDENCE  = args.conf
-        if args.device is not None: config.YOLO_DEVICE      = args.device
-        if args.model  is not None: config.MODEL_PATH       = args.model
-        if args.no_sumo:            config.SUMO_ENABLED     = False
+        confidence = args.conf if args.conf is not None else config.YOLO_CONFIDENCE
+        self.use_sumo = config.SUMO_ENABLED and not args.no_sumo
 
         show_dashboard   = config.SHOW_DASHBOARD and not args.no_dashboard \
                            and not args.headless
 
         # ── subsystems ────────────────────────────────────────────────────
         self._source     = build_source(args)
-        self._detector   = YOLODetector()
+        self._detector = YOLODetector(model_path=args.model or config.MODEL_PATH,
+                                      device=args.device or config.YOLO_DEVICE,
+                                      confidence=confidence)
         self._tracker_inner = CentroidTracker(
             max_disappeared = config.MAX_DISAPPEARED,
             max_distance    = config.MAX_DISTANCE,
         )
+        if args.tracker == "bytetrack":
+            from byte_tracker import ByteTracker
+            self._tracker_inner = ByteTracker(confidence)
+            self._detector.confidence = self._tracker_inner.low
         # line_y will be set on first frame
         self._counter: LineCrossingCounter = None  # type: ignore
         self._line_y    = None
@@ -188,8 +194,9 @@ class TrafficMonitor:
         self._prev_out     = 0
 
         # graceful shutdown on Ctrl-C
-        signal.signal(signal.SIGINT,  self._signal_handler)
-        signal.signal(signal.SIGTERM, self._signal_handler)
+        if panel is None:
+            signal.signal(signal.SIGINT, self._signal_handler)
+            signal.signal(signal.SIGTERM, self._signal_handler)
 
     # ── startup ───────────────────────────────────────────────────────────────
 
@@ -198,8 +205,20 @@ class TrafficMonitor:
         self._source.start()
         self._csv_log.start()
 
-        if config.SUMO_ENABLED:
+        if self.use_sumo:
+            if self.panel:
+                from pathlib import Path
+                import shutil
+                import tempfile
+                cfg = Path(config.SUMO_CFG)
+                self._map_copy = tempfile.TemporaryDirectory()
+                folder = Path(self._map_copy.name) / "map"
+                shutil.copytree(cfg.parent, folder)
+                self._sumo._cfg_path = str(folder / cfg.name)
+                self._sumo._binary = "sumo"
             ok = self._sumo.start()
+            if self.panel and not ok:
+                raise RuntimeError("SUMO unavailable. Check SUMO and TraCI or disable simulation.")
             if self._dashboard:
                 self._dashboard.set_sumo_status(ok)
 
@@ -210,6 +229,9 @@ class TrafficMonitor:
         self._main_loop()
 
     def stop(self):
+        if self.closed:
+            return
+        self.closed = True
         self._log.info("Shutting down …")
         self._running = False
         self._source.stop()
@@ -217,18 +239,25 @@ class TrafficMonitor:
         if self._sumo.is_connected() and self._batch.flush(self._sumo):
             self._sumo.step()
         self._sumo.stop()
+        if hasattr(self, "_map_copy"):
+            self._map_copy.cleanup()
         if self._sender:
             self._sender.stop()
-        cv2.destroyAllWindows()
+        if not self._args.headless:
+            cv2.destroyAllWindows()
         self._log.info("=== Traffic Monitor Stopped ===")
 
     # ── main loop ─────────────────────────────────────────────────────────────
 
     def _main_loop(self):
         self._log.info("Main loop running. Press Q to quit.")
-        while self._running:
+        while self._running and not (self.panel and self.panel.cancel.is_set()):
             ok, frame = self._source.read()
             if not ok:
+                if self._source.finished:
+                    break
+                if self.panel:
+                    self.panel.waiting()
                 if not self._source.is_connected():
                     self._log.warning("Source disconnected – waiting …")
                     time.sleep(1.0)
@@ -272,7 +301,7 @@ class TrafficMonitor:
             )
 
             simulation = {}
-            if config.SUMO_ENABLED and self._sumo.is_connected():
+            if self.use_sumo and self._sumo.is_connected():
                 if self._batch.update(self._sumo, self._frame_idx, new_in, new_out):
                     self._sumo.adapt_traffic_lights_to_congestion(state.level)
                 self._sumo.step()
@@ -284,6 +313,10 @@ class TrafficMonitor:
             # ── ESP32 send ─────────────────────────────────────────────────
             if self._sender:
                 self._sender.send(state.level)
+
+            if self.panel:
+                self._detector.draw_detections(frame, detections, tracks, self._line_y)
+                self.panel.publish(state, simulation, frame, self._source.media_time)
 
             # ── drawing ────────────────────────────────────────────────────
             if self._dashboard is not None or not self._args.headless:

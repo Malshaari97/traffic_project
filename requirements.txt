@@ -5,9 +5,9 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 # ── Core vision & ML ──────────────────────────────────────────────────────────
-ultralytics>=8.4.52          # YOLOv8 detection + tracking
+ultralytics>=8.4.40,<8.5          # YOLOv8 detection + tracking
 opencv-python>=4.13.0.92     # video capture, drawing, display
-numpy>=2.4.6                 # array operations
+numpy>=2.2.0                 # array operations
 
 # ── (Optional) GPU acceleration ───────────────────────────────────────────────
 # Uncomment ONE of the following if you have a CUDA GPU:
@@ -17,7 +17,7 @@ numpy>=2.4.6                 # array operations
 # Install from: https://pytorch.org/get-started/locally/
 
 # ── HTTP / networking ─────────────────────────────────────────────────────────
-requests>=2.34.2             # ESP32 HTTP sender (backup to urllib)
+requests>=2.33.1             # ESP32 HTTP sender (backup to urllib)
 
 # ── Serial communication (ESP32 serial mode) ──────────────────────────────────
 pyserial>=3.5                # serial port communication with ESP32
@@ -30,5 +30,9 @@ pyserial>=3.5                # serial port communication with ESP32
 # ── Utilities ─────────────────────────────────────────────────────────────────
 tqdm>=4.67.3                 # progress bars (used by ultralytics)
 Pillow>=12.2.0               # image utilities (used by ultralytics)
+Flask>=3.0
+lap>=0.5.12
+reportlab>=4.0
+XlsxWriter>=3.2
 PyYAML>=6.0.3                # config file support
-scipy>=1.17.1                # optional: Hungarian algorithm for advanced matching
+scipy>=1.15.0                # optional: Hungarian algorithm for advanced matching

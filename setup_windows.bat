@@ -50,8 +50,10 @@ python -m pip install --upgrade pip --quiet
 echo [INFO] Installing dependencies from requirements.txt ...
 pip install -r "%PROJECT_DIR%requirements.txt"
 if errorlevel 1 (
-    echo [WARN] Some packages may have failed to install.
-    echo        See errors above. GPU packages are optional.
+    echo [ERROR] Dependency installation failed.
+    echo        Correct the error above and rerun setup.
+    pause
+    exit /b 1
 )
 
 REM ── Create missing directories ────────────────────────────────
@@ -82,7 +84,7 @@ echo ============================================================
 echo   Setup complete!
 echo.
 echo   Activate environment:   venv\Scripts\activate
-echo   Run the system:         python main.py --no-sumo --no-esp32
+echo   Open control panel:     launcher.bat
 echo   Run tests:              python test_system.py --skip-camera
 echo   View help:              python main.py --help
 echo ============================================================

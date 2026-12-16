@@ -12,6 +12,11 @@ and reading live logs from the running system.
 
 import os
 import sys
+if __name__ == "__main__" and "--desktop" not in sys.argv:
+    from control_panel import launch
+    launch()
+    sys.exit(0)
+
 import subprocess
 import threading
 import queue
@@ -500,14 +505,10 @@ class TrafficLauncherGUI:
             try:
                 # Terminate main process
                 self.running_process.terminate()
-                # Run taskkill as fallback to clean up residual windows processes
+                # Restrict cleanup to the launched process.
                 time.sleep(0.5)
                 if self.running_process.poll() is None:
                     self.running_process.kill()
-                
-                # Cleanup residual sumo if SUMO was running
-                subprocess.run("taskkill /F /IM sumo.exe >nul 2>&1", shell=True)
-                subprocess.run("taskkill /F /IM sumo-gui.exe >nul 2>&1", shell=True)
                 
                 self.write_to_terminal("✅ Stopped successfully.\n")
             except Exception as e:

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tripoli • Traffic control</title><link rel="stylesheet" href="/static/panel.css">
+<script defer src="/static/panel.js"></script></head>
+<body data-token="{{token}}" data-edge="{{edge}}">
+<header><div class="wrap bar">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#64e6c2"/><path d="M8 27L13 9M28 27L23 9M18 10V15M18 21V26" stroke="#102735" stroke-width="3"/></svg>
+<strong>Tripoli Traffic</strong><span class="edition">EDITION 2</span>
+<span id="clock"></span><span id="status" role="status">Connecting</span></div></header>
+<main class="wrap">
+<section class="bar actions"><div><h1>Control panel</h1><div id="info"></div></div>
+<div class="bar buttons"><a href="/report/pdf" download>↓ PDF</a><a href="/report/xlsx" download>↓ Excel</a><button id="run">▶ &nbsp;Start session</button></div></section>
+<div id="notice" role="alert" hidden></div>
+<section class="metrics">
+<article><label>Vehicles in view</label><b id="count">—</b><span id="level"></span></article>
+<article><label>Line crossings</label><b id="incoming">—</b> in <b id="outgoing">—</b> out</article>
+<article><label>Estimated occupancy</label><b id="density">—</b><progress max="100" value="0"></progress></article>
+<article><label>Forecast · +15 seconds</label><b id="predict">—</b><span id="future"></span></article>
+</section>
+<section class="grid">
+<article class="mapcard"><div class="bar heading"><h2>Tripoli network</h2><select aria-label="Road segment" id="segment"></select></div>
+<div id="map"><svg id="roads" viewBox="0 0 1332 1318" aria-label="Interactive road network" role="img"></svg>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset map">↺</button></div>
+<div id="legend">N ↑</div><small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small></div>
+<div class="bar foot"><span id="road"></span><strong id="volume"></strong></div></article>
+<section class="stack">
+<article><div class="bar heading"><h2>Vehicle count</h2><select id="period" aria-label="Chart range"><option value="120">Last 2 min</option><option value="60">Last minute</option><option value="30">Last 30 sec</option></select></div>
+<svg id="plot" viewBox="0 0 480 165" role="img" aria-label="Vehicle count by session second"></svg>
+<div class="bar foot"><span>● Observed &nbsp; <i>┄ Forecast</i></span><span id="fps"></span></div></article>
+<article><div class="bar heading"><h2>Camera feed</h2><span id="mode"></span></div>
+<div class="feed"><img hidden id="frame" alt="Tracked vehicle feed"><div id="empty">Start a session to view tracked vehicles.</div></div>
+</article></section></section>
+<footer><span id="sim"></span><span>Experimental forecast · Learns from this session</span></footer>
+</main>
+<dialog><form id="settings"><div class="bar heading"><h2>Start session</h2><button type="button" id="close" aria-label="Close">×</button></div>
+<label>Input<select id="source"><option value="file">Video file</option><option value="webcam">Webcam</option><option value="esp32">ESP32-CAM</option></select></label>
+<label id="picker">Video in the videos folder<select id="video"></select></label>
+<label>Tracker<select id="tracker"><option value="bytetrack">ByteTrack</option><option value="centroid">Centroid</option></select></label>
+<label><input id="sumo" type="checkbox"> Run SUMO simulation</label>
+<label><input id="sender" type="checkbox"> Send levels to configured ESP32</label>
+<p>Starting replaces the current report. Download it first to keep a copy.</p>
+<button id="go">Start monitoring</button></form></dialog>
+</body></html>

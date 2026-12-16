@@ -6,12 +6,23 @@ Edition 2 keeps camera estimates separate from simulated road measurements.
 The monitor batches crossings between sync frames and submits the final partial batch on normal shutdown.
 Both injected routes follow connected roads in the supplied map.
 
-## Try Edition 2
+## Open the new control panel
+
+Extract this edition into a separate folder. On Windows run `setup_windows.bat` once, including when upgrading from the first Edition 2 build. Then double-click `launcher.bat`. With an activated Python environment you can use `python control_panel.py`.
+
+1. The browser opens a local synthetic preview. The example numbers demonstrate the controls and are excluded from new sessions.
+2. Place a clip in `videos/` (MP4, AVI, MOV or MKV). Choose **Start session**, then a video, webcam or ESP32-CAM. Configure device addresses in `config.py`. ByteTrack is the default. Centroid remains available for comparison.
+3. Optionally enable SUMO and ESP32 transmission. The panel runs SUMO headlessly on a temporary copy. Click a road or select its ID to inspect its length and simulated count. Drag to pan and use the zoom buttons. The offline map covers the bundled Tripoli network only. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+4. Use **Stop session** before closing the panel. Video files finish automatically. Download **PDF** for a summary or **Excel** for the summary, chart and per-second samples. Export before starting another run. Closing the tab alone leaves the local server running. Use Ctrl+C in its terminal to exit.
+
+The map shows simulated traffic including background vehicles. The chart counts camera tracks. The forecast fits a ridge regression to six consecutive counts to predict 15 seconds ahead after about 40 seconds of uninterrupted data. A gap over three seconds restarts learning. Video time uses frame number and nominal FPS. Live inputs use elapsed time. Forecasts are experimental and have not been validated on real traffic.
+
+## Command line
 
 After installing the dependencies below, run these commands from a separate checkout of the edition-2 branch.
 
 ```batch
-python -m unittest -v test_edition2
+python -m unittest -v test_edition2 test_panel
 python main.py --source file --video videos/traffic.mp4 --no-esp32
 python compare_runs.py logs/traffic_v2.csv
 ```
@@ -95,6 +106,10 @@ traffic_project/
 ├── main.py              ← Application entry point
 ├── config.py            ← All settings (edit this first)
 ├── yolo_detector.py     ← YOLOv8 inference & drawing
+├── control_panel.py     ← Local web launcher and session manager
+├── insights.py          ← Road network and forecast
+├── reports.py           ← PDF and Excel downloads
+├── byte_tracker.py      ← ByteTrack adapter
 ├── tracker.py           ← Centroid tracker + line crossing
 ├── congestion.py        ← Density, index, level classification
 ├── dashboard.py         ← OpenCV HUD overlay
@@ -295,11 +310,7 @@ ESP32_RECEIVER_PORT = 80
 
 ### 🖥️ Running via Graphical User Interface (Recommended)
 
-You can launch and configure the system with a single click using the Control Panel. It allows you to:
-- Installs/configures the virtual environment and requirements.
-- Configures options (source selection, video path, ESP32-CAM stream URL).
-- Toggles SUMO Simulation and ESP32 Transmitter.
-- Features a live scrolling console log to monitor the backend.
+The browser panel includes source selection, tracker selection, optional SUMO and ESP32 output, tracked video, forecasts and reports. For the legacy Tk desktop controls, run `python gui_launcher.py --desktop`.
 
 Double-click `launcher.bat` or run:
 ```batch
@@ -554,7 +565,7 @@ main.py
   │     └── Runs YOLOv8n inference → list of {bbox, class, confidence}
   │
   ├── LineCrossingCounter (tracker.py)
-  │     ├── CentroidTracker → matches detections to Track objects
+  │     ├── ByteTracker or CentroidTracker → matches detections to Track objects
   │     └── Detects crossing of horizontal counting line → IN/OUT counts
   │
   ├── CongestionAnalyzer (congestion.py)

@@ -37,6 +37,9 @@ class FrameSource:
         reconnect_delay: float     seconds to wait before reconnecting
         """
         self.source          = source
+        self.file_mode = isinstance(source, str) and "://" not in source
+        self.finished = False
+        self.media_time = None
         self.reconnect_delay = reconnect_delay
         self._queue          = queue.Queue(maxsize=queue_size)
         self._stop_event     = threading.Event()
@@ -50,7 +53,10 @@ class FrameSource:
 
     def start(self):
         """Open the source and start the background reader thread."""
-        self._open_source()
+        if not self._open_source() and self.file_mode:
+            raise ValueError("Cannot open the video. Check its format and path.")
+        if self.file_mode:
+            return self
         self._thread = threading.Thread(target=self._reader_loop, daemon=True)
         self._thread.start()
         logger.info("FrameSource started: %s", self.source)
@@ -58,6 +64,14 @@ class FrameSource:
 
     def read(self) -> Tuple[bool, Optional[np.ndarray]]:
         """Return (success, frame) – blocks briefly if queue is empty."""
+        if self.file_mode:
+            ok, frame = self._cap.read()
+            self.finished = not ok
+            fps = self._cap.get(cv2.CAP_PROP_FPS)
+            if ok and fps > 0:
+                self.media_time = self._frame_count / fps
+                self._frame_count += 1
+            return ok, frame
         try:
             frame = self._queue.get(timeout=1.0)
             return True, frame
@@ -102,7 +116,8 @@ class FrameSource:
             with self._lock:
                 cap = self._cap
             if cap is None or not cap.isOpened():
-                time.sleep(self.reconnect_delay)
+                if self._stop_event.wait(self.reconnect_delay):
+                    break
                 self._open_source()
                 continue
 
@@ -110,7 +125,8 @@ class FrameSource:
             if not ret:
                 logger.warning("Frame read failed – reconnecting …")
                 self._connected = False
-                time.sleep(self.reconnect_delay)
+                if self._stop_event.wait(self.reconnect_delay):
+                    break
                 self._open_source()
                 continue
 

@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#142e40;font:14px "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1280px,94%);margin:auto}.bar,footer{display:flex;align-items:center;gap:12px}
+header{background:#102939;color:white}header .bar{height:68px}header strong{font-size:20px;letter-spacing:-.6px}
+.edition,#status,#level,#future{padding:5px 9px;font:700 11px "Segoe UI",sans-serif;border-radius:6px;letter-spacing:.4px}
+.edition{border:1px solid #416071;color:#abccda}#clock{margin-left:auto;font-variant-numeric:tabular-nums;color:#bdced8}
+#status{color:#8affdc;background:#204a50}h1,h2{margin:0;letter-spacing:-.6px}h1{font-size:29px;margin-bottom:5px}h2{font-size:17px}
+.actions,.heading,.foot,footer{justify-content:space-between}.actions{margin:25px 0 20px}
+#info,label,.foot,footer,#mode,p{color:#536d7d}button,.buttons a,select{font-size:14px;font-family:inherit;font-weight:600;border-radius:8px;cursor:pointer;background:white;color:#173747;border:1px solid #cedbe1;padding:11px 16px;text-decoration:none}
+button:hover,.buttons a:hover{filter:brightness(.93)}#run,#go{background:#00796c;color:white;border-color:transparent}
+#run.stop{background:#ba3d35}button:disabled,.disabled{opacity:.5;pointer-events:none}#notice{background:#fff0d7;padding:14px;margin-bottom:16px;border-radius:9px}
+.metrics,.grid,.stack{display:grid;gap:16px}.metrics{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+article,dialog{background:white;border:1px solid #dce5ea;border-radius:15px;overflow:hidden;box-shadow:0 3px 6px #18465c05;min-width:0}
+.metrics article{padding:18px 20px;color:#5c7180}.metrics label{display:block;font-weight:600;margin-bottom:7px}.metrics b{color:#102d3e;font-size:32px;vertical-align:middle;letter-spacing:-1px}
+#outgoing{margin-left:12px}input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #00a391}#level,#future,progress{margin-left:10px;vertical-align:middle}
+.HIGH{background:#ffebe7;color:#b13e2e}.MEDIUM{background:#fff1ce;color:#896007}.LOW{background:#ddf9ed;color:#086345}
+progress{width:36%;height:10px;accent-color:#008b7c}.grid{grid-template-columns:1.15fr 1fr}.stack{grid-template-rows:auto 1fr;min-width:0}
+.heading{padding:15px 19px}.foot{padding:12px 19px;font-size:13px}.foot strong,i{color:#03766b;font-style:normal}
+select{padding:7px 10px;font-size:13px}#plot{width:100%;display:block;max-height:185px}
+.mapcard,.stack article{display:flex;flex-direction:column}#map{position:relative;background:#132e42;flex:1;min-height:370px}#roads{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+#roads path{cursor:pointer;stroke-linecap:round;fill:none}#roads path:hover{stroke:white!important}
+.zoom,#legend,small{position:absolute}.zoom{right:14px;top:15px;display:grid;gap:5px}.zoom button,#close{font-size:20px;width:34px;padding:3px}
+#legend,small{color:#d2e6ee;background:#102939df;padding:5px 9px;border-radius:5px;font-size:12px}#legend{top:15px;left:15px}small{bottom:8px;right:10px}small a{color:inherit}
+.feed{background:#172f3f;color:#c3d9e2;display:grid;place-items:center;min-height:150px;flex:1;text-align:center}.feed img{width:100%;max-height:340px;object-fit:contain}
+footer{padding:17px 0;font-size:13px}dialog{padding:24px;width:min(420px,95%);color:inherit;overflow:auto}dialog::backdrop{background:#102939aa}
+dialog .heading{padding:0}dialog label{display:block;margin:18px 0;font-weight:600}dialog select,#go{display:block;width:100%;margin-top:7px;padding:11px}input{accent-color:#00796c}#picker[hidden]{display:none}
+@media(max-width:960px){.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}#map{min-height:430px}}
+@media(max-width:640px){.actions,footer{align-items:flex-start;flex-direction:column}.edition,#clock{display:none}#status{margin-left:auto}.buttons{gap:7px}.buttons a,#run{padding:10px;font-size:13px}.metrics article{padding:12px}.metrics b{font-size:23px}.metrics{gap:8px}.metrics label,.foot{font-size:12px}#level,#future{font-size:10px;padding:3px}#map{min-height:340px}.heading,.foot{padding:12px}h2{font-size:15px}select{max-width:48%}dialog select{max-width:100%}#info{overflow-wrap:anywhere}#outgoing{margin-left:4px}}

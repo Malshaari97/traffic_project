@@ -7,14 +7,12 @@ REM ============================================================
 setlocal
 set PROJECT_DIR=%~dp0
 
-REM ── Check for venv python ──────────────────────────────────
-if exist "%PROJECT_DIR%venv\Scripts\python.exe" (
-    echo [INFO] Starting GUI via Virtual Environment...
-    start "" "%PROJECT_DIR%venv\Scripts\python.exe" "%PROJECT_DIR%gui_launcher.py"
-) else (
-    echo [WARN] Virtual environment not found.
-    echo        Starting GUI via system Python...
-    start "" python "%PROJECT_DIR%gui_launcher.py"
+cd /d "%PROJECT_DIR%"
+set "PYTHON_BIN=python"
+if exist "%PROJECT_DIR%venv\Scripts\python.exe" set "PYTHON_BIN=%PROJECT_DIR%venv\Scripts\python.exe"
+"%PYTHON_BIN%" -X utf8 "%PROJECT_DIR%control_panel.py"
+if errorlevel 1 (
+    echo Control panel could not start. Check the error above and run setup_windows.bat.
+    pause
 )
-
 endlocal
